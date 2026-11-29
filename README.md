@@ -15,7 +15,7 @@
 
 <p align="center"><img src="docs/screenshot-events.png" alt="DartGlow: Events und Effekte" width="820"></p>
 
-> _DartGlow ist kein offizielles Produkt von Govee, Autodarts oder Winmau und steht in keiner Verbindung zu ihnen. Markennamen dienen nur zur Beschreibung der Kompatibilität._
+> _DartGlow ist kein offizielles Produkt von Govee, Nanoleaf, Autodarts oder Winmau und steht in keiner Verbindung zu ihnen. Markennamen dienen nur zur Beschreibung der Kompatibilität._
 
 ---
 
@@ -23,15 +23,16 @@
 
 ## Deutsch
 
-Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye schaltet das Blaulicht an. DartGlow verbindet **Autodarts** mit deinem **Govee-LED-Streifen**: Jeder Wurf wird zum Lichteffekt. Gesteuert wird lokal über die Govee LAN API, ohne Cloud, ohne Konto und ohne Home Assistant.
+Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye schaltet das Blaulicht an. DartGlow verbindet **Autodarts** mit deinen LEDs – **Govee**, **WLED** oder **Nanoleaf**: Jeder Wurf wird zum Lichteffekt. Gesteuert wird lokal im Heimnetz, ohne Cloud, ohne Konto und ohne Home Assistant.
 
 ### Funktionen
 
 - **Windows und Linux:** `DartGlow-Setup.exe` installiert ohne Admin-Rechte, `DartGlow.exe` läuft ohne Installation, optional als **Windows-Dienst mit Autostart**. Unter Linux (x64, Raspberry Pi mit ARM) als systemd-Dienst, mit Installer in einer Zeile
 - **Updates eingebaut:** DartGlow schaut in den GitHub-Releases nach neuen Versionen und aktualisiert sich per Klick oder automatisch, geprüft per SHA-256
+- **Govee, WLED und Nanoleaf:** Govee über die LAN API, WLED über JSON-API und UDP-Echtzeit, Nanoleaf über die OpenAPI mit External Control (eine Farbe pro Panel)
 - **Geräte finden per Klick:** Discovery über alle Netzwerkkarten. Ausgelesen werden Modell, IP, Device-ID, Firmware und Live-Zustand, gefundene Streifen hängst du direkt ein
 - **Direkt am Board Manager:** DartGlow liest die Würfe vom lokalen Autodarts Board Manager (Port 3180), ohne Login und ohne Zusatzsoftware
-- **Events und eigene Felder:** einzelne Darts (Bullseye, Single Bull, Triple 20, Double, Triple, Daneben), Aufnahmen (180, 140+, 100+, 60+, 26, 0) und Darts ziehen, dazu beliebige Felder wie T19 oder D16. Spielstand-Events (Bust, Checkout, Leg/Match gewonnen) sind schon angelegt und kommen mit der geplanten Anbindung an die Autodarts-Cloud
+- **Events und eigene Felder:** einzelne Darts (Bullseye, Single Bull, Triple 20, Double, Triple, Daneben), Aufnahmen (180, 140+, 100+, 60+, 26, 0) und Darts ziehen, dazu beliebige Felder wie T19 oder D16. Spielstand-Events (Bust, Checkout, Leg/Match gewonnen) kommen mit der geplanten Anbindung an die Autodarts-Cloud
 - **Spielerfarben:** Jeder Spieler hat seine Farbe. DartGlow zählt mit: Jedes Ziehen der Darts ist ein Spielerwechsel, auf der Statusseite lässt sich korrigieren
 - **15 Effekte und 25 Vorlagen:** Farbe, Blitz, Blinken, Stroboskop, Pulsieren, Herzschlag, Farbverlauf, Flackern, Regenbogen, Disco … mit Live-Vorschau. Mit dem **Baukasten** laufen mehrere Effekte nacheinander, eine **Verzögerung** passt das Licht z. B. an eine Sprachansage an
 - **Segmente (experimentell):** Lauflicht, Füllen und Segment-Regenbogen für RGBIC-Streifen wie den Govee Neon
@@ -86,6 +87,8 @@ Nach jedem Effekt geht der Streifen zurück ins **Grundlicht**. Die Dauer stells
 | TCP `127.0.0.1:8317` | nur lokal | Oberfläche und API |
 | UDP 4001 / 4002 / 4003 | Govee-Geräte im LAN | Suche, Status, Steuerung |
 | HTTP `127.0.0.1:3180` (oder eingetragene Adresse) | Autodarts Board Manager | Würfe |
+| HTTP 80, UDP 21324 | WLED im LAN | Status, Farbe, Echtzeit |
+| HTTP 16021, UDP 60222, SSDP 1900 | Nanoleaf im LAN | Suche, Status, Echtzeit |
 | HTTPS `api.github.com`, `github.com` | GitHub | Update-Prüfung für DartGlow (abschaltbar unter *System*) |
 
 Bei der Update-Prüfung fragt DartGlow nur die neueste Release bei GitHub ab und schickt dabei keine eigenen Daten mit. Es gibt keine Telemetrie und keinen Autodarts-Login.
@@ -124,7 +127,7 @@ Fehler und Ideen gerne als [Issue](https://github.com/kewe87/DartGlow/issues). S
 
 ## English
 
-A 180 brings the rainbow, a bust flashes red, the bullseye switches on the police lights. DartGlow connects **Autodarts** to your **Govee LED strip** and turns every throw into a light effect. It talks to the strip locally through the Govee LAN API: no cloud, no account, no Home Assistant.
+A 180 brings the rainbow, a bust flashes red, the bullseye switches on the police lights. DartGlow connects **Autodarts** to your LEDs – **Govee**, **WLED** or **Nanoleaf** – and turns every throw into a light effect. Everything runs locally on your home network: no cloud, no account, no Home Assistant.
 
 ### Features
 
@@ -132,7 +135,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 - **Built-in updates:** checks the GitHub releases and updates with one click or automatically, verified with SHA-256
 - **One-click discovery** across all network adapters, reads model, IP, device ID, firmware and live state
 - **Straight from the Board Manager:** reads throws from the local Autodarts Board Manager (port 3180), no sign-in, no extra software
-- **Events plus custom fields** (single darts, doubles, triples, bull, three-dart scores, takeout, any field like T19; game-state events such as bust or leg won come with the planned Autodarts cloud link), **15 effects and 25 templates** with a live preview, a **sequence builder** and a **delay** (e.g. to match a voice announcement)
+- **Events plus custom fields** (single darts, doubles, triples, bull, three-dart scores, takeout, any field like T19; game-state events such as bust or leg won come with the planned Autodarts cloud link), **Govee, WLED and Nanoleaf** support, **15 effects and 25 templates** with a live preview, a **sequence builder** and a **delay** (e.g. to match a voice announcement)
 - **Player colors:** every player has a color; DartGlow counts along (every takeout switches player), correctable on the status page
 - **Segments (experimental):** chase, fill and segment rainbow for RGBIC strips such as the Govee Neon
 - **Groups, quiet hours, profiles, tray icon** and an **English UI**
@@ -189,6 +192,6 @@ DartGlow is **free for personal and non-commercial use**. Commercial use, sellin
 
 ## Haftungsausschluss / Disclaimer
 
-**Deutsch:** DartGlow wird ohne jegliche Gewährleistung bereitgestellt (siehe [LICENSE](LICENSE)). Govee-Geräte werden über die offizielle Govee LAN API gesteuert, die Würfe kommen vom lokalen Autodarts Board Manager. Die Nutzung erfolgt auf eigenes Risiko. Soweit gesetzlich zulässig, wird keine Haftung für Schäden oder Datenverlust übernommen. Die Haftung für Vorsatz, grobe Fahrlässigkeit sowie für die Verletzung von Leben, Körper oder Gesundheit bleibt unberührt. Stroboskop- und Blinkeffekte können bei fotosensiblen Menschen Anfälle auslösen. Bitte dann auf ruhige Effekte ausweichen. Auf Wunsch installiert DartGlow einen Windows-Dienst mit Systemrechten und eine Firewall-Regel. Beides lässt sich unter *System* wieder entfernen. DartGlow ist kein offizielles Produkt von Govee, Autodarts oder Winmau und steht in keiner Verbindung zu ihnen. Marken und Produktnamen gehören ihren jeweiligen Inhabern.
+**Deutsch:** DartGlow wird ohne jegliche Gewährleistung bereitgestellt (siehe [LICENSE](LICENSE)). Govee-Geräte werden über die offizielle Govee LAN API gesteuert, die Würfe kommen vom lokalen Autodarts Board Manager. Die Nutzung erfolgt auf eigenes Risiko. Soweit gesetzlich zulässig, wird keine Haftung für Schäden oder Datenverlust übernommen. Die Haftung für Vorsatz, grobe Fahrlässigkeit sowie für die Verletzung von Leben, Körper oder Gesundheit bleibt unberührt. Stroboskop- und Blinkeffekte können bei fotosensiblen Menschen Anfälle auslösen. Bitte dann auf ruhige Effekte ausweichen. Auf Wunsch installiert DartGlow einen Windows-Dienst mit Systemrechten und eine Firewall-Regel. Beides lässt sich unter *System* wieder entfernen. DartGlow ist kein offizielles Produkt von Govee, Nanoleaf, Autodarts oder Winmau und steht in keiner Verbindung zu ihnen. Marken und Produktnamen gehören ihren jeweiligen Inhabern.
 
-**English:** DartGlow is provided without any warranty (see [LICENSE](LICENSE)). Govee devices are controlled through the official Govee LAN API; throws come from the local Autodarts Board Manager. Use at your own risk. To the extent permitted by law, no liability is accepted for damage or data loss. Liability for intent, gross negligence and injury to life, body or health remains unaffected. Strobe and flashing effects can trigger seizures in photosensitive people; please use calm effects in that case. If you ask it to, DartGlow installs a Windows service with system rights and a firewall rule; both can be removed under *System*. DartGlow is not an official product of, and not affiliated with, Govee, Autodarts or Winmau. Trademarks belong to their respective owners.
+**English:** DartGlow is provided without any warranty (see [LICENSE](LICENSE)). Govee devices are controlled through the official Govee LAN API; throws come from the local Autodarts Board Manager. Use at your own risk. To the extent permitted by law, no liability is accepted for damage or data loss. Liability for intent, gross negligence and injury to life, body or health remains unaffected. Strobe and flashing effects can trigger seizures in photosensitive people; please use calm effects in that case. If you ask it to, DartGlow installs a Windows service with system rights and a firewall rule; both can be removed under *System*. DartGlow is not an official product of, and not affiliated with, Govee, Nanoleaf, Autodarts or Winmau. Trademarks belong to their respective owners.

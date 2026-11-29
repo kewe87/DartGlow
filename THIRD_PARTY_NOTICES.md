@@ -15,5 +15,5 @@ Die Steuerung folgt der öffentlichen Dokumentation „LAN API“ von Govee: htt
 
 ## Marken / Trademarks
 
-Govee, Autodarts und Winmau sind Marken ihrer jeweiligen Inhaber. DartGlow steht in keiner Verbindung zu ihnen.
-Govee, Autodarts and Winmau are trademarks of their respective owners. DartGlow is not affiliated with them.
+Govee, Nanoleaf, Autodarts und Winmau sind Marken ihrer jeweiligen Inhaber. DartGlow steht in keiner Verbindung zu ihnen.
+Govee, Nanoleaf, Autodarts and Winmau are trademarks of their respective owners. DartGlow is not affiliated with them.

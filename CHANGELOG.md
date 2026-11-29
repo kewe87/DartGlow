@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.9.0] – 2026-11-29
+
+### Neu
+- **WLED und Nanoleaf:** Neben Govee steuert DartGlow jetzt auch WLED-Controller und Nanoleaf (Light Panels, Canvas, Shapes, Elements, Lines). Beide werden bei *Geräte › Im LAN suchen* gefunden oder per IP eingetragen. Nanoleaf einmal koppeln (Ein-Taste 5–7 s halten, dann *Koppeln*). Schnelle Effekte und Segment-Effekte laufen bei WLED über den UDP-Echtzeit-Modus, bei Nanoleaf über External Control mit einer Farbe pro Panel
+
+### Geändert
+- **Nur Events, die wirklich auslösen:** Spielstand-Events (Leg/Match gestartet und gewonnen, Bust, High Finish, Checkout, über dem Schnitt) sind ausgeblendet, bis die Anbindung an die Autodarts-Cloud kommt. Deine Einstellungen dafür bleiben gespeichert
+
+### Behoben
+- Eine erneute Gerätesuche hat Gruppe, Segmente und Echtzeit-Einstellungen eines bekannten Geräts zurückgesetzt. Sie bleiben jetzt erhalten
+
 ## [2.8.0] – 2026-11-29
 
 ### Neu
