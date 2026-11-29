@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.8.0] – 2026-11-29
+
+### Neu
+- **Linux und Raspberry Pi:** Builds für x64, ARM 64 Bit (Raspberry Pi 3/4/5) und ARM 32 Bit. Installation, Update und Deinstallation mit einer Zeile (`install.sh`), DartGlow läuft dann als systemd-Dienst `dartglow`. Das eingebaute Update funktioniert auch unter Linux
+- **Oberfläche im Netzwerk erreichbar** (*System › Oberfläche*): für einen Raspberry Pi oder PC ohne Bildschirm. Der Linux-Installer schaltet das ein, mit `--local` bleibt es aus. Schutz gegen fremde Webseiten bleibt aktiv
+- **Spielerwechsel ohne Cloud:** DartGlow zählt mit – jedes Ziehen der Darts ist ein Spielerwechsel, nach dem letzten Spieler ist wieder Spieler 1 dran. Die Anzahl der Spieler stellst du unter *System › Spielerfarben* ein, auf der Statusseite lässt sich mit ◀ ▶ korrigieren
+
 ## [2.7.0] – 2026-11-29
 
 Erste Version als Freeware.

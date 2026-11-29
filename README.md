@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/kewe87/DartGlow/releases/latest"><img src="https://img.shields.io/github/v/release/kewe87/DartGlow?label=release" alt="Release"></a>
   <img src="https://img.shields.io/badge/license-Freeware%20(privat)-blue" alt="Freeware für private Nutzung">
-  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11"> <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM-FCC624" alt="Linux x64 | ARM">
 </p>
 
 <p align="center"><img src="docs/screenshot-events.png" alt="DartGlow: Events und Effekte" width="820"></p>
@@ -27,12 +27,12 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 
 ### Funktionen
 
-- **Setup oder portabel:** `DartGlow-Setup.exe` installiert ohne Admin-Rechte, `DartGlow.exe` läuft ohne Installation. Beides braucht keine Runtime und läuft optional als **Windows-Dienst mit Autostart**
+- **Windows und Linux:** `DartGlow-Setup.exe` installiert ohne Admin-Rechte, `DartGlow.exe` läuft ohne Installation, optional als **Windows-Dienst mit Autostart**. Unter Linux (x64, Raspberry Pi mit ARM) als systemd-Dienst, mit Installer in einer Zeile
 - **Updates eingebaut:** DartGlow schaut in den GitHub-Releases nach neuen Versionen und aktualisiert sich per Klick oder automatisch, geprüft per SHA-256
 - **Geräte finden per Klick:** Discovery über alle Netzwerkkarten. Ausgelesen werden Modell, IP, Device-ID, Firmware und Live-Zustand, gefundene Streifen hängst du direkt ein
 - **Direkt am Board Manager:** DartGlow liest die Würfe vom lokalen Autodarts Board Manager (Port 3180), ohne Login und ohne Zusatzsoftware
 - **Events und eigene Felder:** einzelne Darts (Bullseye, Single Bull, Triple 20, Double, Triple, Daneben), Aufnahmen (180, 140+, 100+, 60+, 26, 0) und Darts ziehen, dazu beliebige Felder wie T19 oder D16. Spielstand-Events (Bust, Checkout, Leg/Match gewonnen) sind schon angelegt und kommen mit der geplanten Anbindung an die Autodarts-Cloud
-- **Spielerfarben:** Jeder Spieler hat seine Farbe (Spielerwechsel folgt mit der Cloud-Anbindung)
+- **Spielerfarben:** Jeder Spieler hat seine Farbe. DartGlow zählt mit: Jedes Ziehen der Darts ist ein Spielerwechsel, auf der Statusseite lässt sich korrigieren
 - **15 Effekte und 25 Vorlagen:** Farbe, Blitz, Blinken, Stroboskop, Pulsieren, Herzschlag, Farbverlauf, Flackern, Regenbogen, Disco … mit Live-Vorschau. Mit dem **Baukasten** laufen mehrere Effekte nacheinander, eine **Verzögerung** passt das Licht z. B. an eine Sprachansage an
 - **Segmente (experimentell):** Lauflicht, Füllen und Segment-Regenbogen für RGBIC-Streifen wie den Govee Neon
 - **Gruppen, Ruhezeit, Profile:** Effekte nur auf bestimmten Geräten, abends gedimmt ohne Blitze, Einstellungen als Datei teilen
@@ -58,6 +58,16 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 4. **Geräte → Im LAN suchen**. Ein einzelner Streifen wird automatisch eingehängt
 5. **Board Manager:** Läuft Autodarts auf demselben PC, passt `127.0.0.1:3180` schon. Sonst die IP des Autodarts-Rechners eintragen und verbinden
 6. **System → Als Windows-Dienst installieren**: Ab jetzt läuft DartGlow mit Windows, du startest nur noch Autodarts
+
+### Linux und Raspberry Pi
+
+DartGlow läuft auch unter Linux, ideal direkt auf dem Raspberry Pi, auf dem Autodarts läuft. Es gibt Builds für **x64** (`DartGlow-linux-amd64`), **ARM 64 Bit** (`DartGlow-linux-arm64`, Raspberry Pi 3/4/5 mit 64-Bit-System) und **ARM 32 Bit** (`DartGlow-linux-arm`, ältere Pis und 32-Bit-Systeme). Der Installer erkennt das System selbst, richtet den Dienst `dartglow` (systemd) ein und macht die Oberfläche im Heimnetz erreichbar:
+
+```bash
+curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
+```
+
+Danach die Oberfläche von einem beliebigen Gerät im Heimnetz öffnen: `http://<IP-des-Pi>:8317`. Mit `sh -s -- --local` bleibt sie nur auf dem Gerät selbst erreichbar, `sh -s -- --uninstall` entfernt DartGlow wieder. Den Befehl erneut auszuführen aktualisiert, die Einstellungen in `/opt/dartglow/DartGlow.json` bleiben erhalten. Updates gehen auch über *System › Updates*.
 
 ### So funktioniert's
 
@@ -123,7 +133,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 - **One-click discovery** across all network adapters, reads model, IP, device ID, firmware and live state
 - **Straight from the Board Manager:** reads throws from the local Autodarts Board Manager (port 3180), no sign-in, no extra software
 - **Events plus custom fields** (single darts, doubles, triples, bull, three-dart scores, takeout, any field like T19; game-state events such as bust or leg won come with the planned Autodarts cloud link), **15 effects and 25 templates** with a live preview, a **sequence builder** and a **delay** (e.g. to match a voice announcement)
-- **Player colors:** every player has a color (player change follows with the cloud link)
+- **Player colors:** every player has a color; DartGlow counts along (every takeout switches player), correctable on the status page
 - **Segments (experimental):** chase, fill and segment rainbow for RGBIC strips such as the Govee Neon
 - **Groups, quiet hours, profiles, tray icon** and an **English UI**
 - **Status page and diagnostics:** see at a glance whether the whole chain works; debug log and diagnostics file for troubleshooting
@@ -138,6 +148,16 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 4. **Devices → Search LAN**; a single strip is attached automatically
 5. **Board Manager:** if Autodarts runs on the same PC, `127.0.0.1:3180` already fits; otherwise enter the IP of the Autodarts machine
 6. **System → Install as Windows service**: from now on you only start Autodarts
+
+### Linux and Raspberry Pi
+
+DartGlow also runs on Linux, ideally right on the Raspberry Pi that runs Autodarts. Builds for **x64**, **ARM 64-bit** (Raspberry Pi 3/4/5 with a 64-bit OS) and **ARM 32-bit**. The installer detects the system, sets up the `dartglow` systemd service and makes the UI reachable on your home network:
+
+```bash
+curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
+```
+
+Then open `http://<pi-ip>:8317` from any device on your network. `sh -s -- --local` keeps the UI local, `sh -s -- --uninstall` removes DartGlow. Running the command again updates; your settings in `/opt/dartglow/DartGlow.json` are kept.
 
 The UI follows the Windows language (German or English). Network use: UI/API on `127.0.0.1:8317`, Govee LAN API on UDP 4001–4003, Autodarts Board Manager via HTTP on port 3180, and GitHub for the update check (can be turned off under *System*). No telemetry, no Autodarts sign-in.
 
