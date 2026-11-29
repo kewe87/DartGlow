@@ -35,7 +35,7 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 - **Events und eigene Felder:** einzelne Darts (Bullseye, Single Bull, Triple 20, Double, Triple, Daneben), Aufnahmen (180, 140+, 100+, 60+, 26, 0) und Darts ziehen, dazu beliebige Felder wie T19 oder D16. Spielstand-Events (Bust, Checkout, Leg/Match gewonnen) kommen mit der geplanten Anbindung an die Autodarts-Cloud
 - **Spielerfarben:** Jeder Spieler hat seine Farbe. DartGlow zählt mit: Jedes Ziehen der Darts ist ein Spielerwechsel, auf der Statusseite lässt sich korrigieren
 - **15 Effekte und 25 Vorlagen:** Farbe, Blitz, Blinken, Stroboskop, Pulsieren, Herzschlag, Farbverlauf, Flackern, Regenbogen, Disco … mit Live-Vorschau. Mit dem **Baukasten** laufen mehrere Effekte nacheinander, eine **Verzögerung** passt das Licht z. B. an eine Sprachansage an
-- **Segmente (experimentell):** Lauflicht, Füllen und Segment-Regenbogen für RGBIC-Streifen wie den Govee Neon
+- **Segmente:** Lauflicht, Füllen und Segment-Regenbogen für RGBIC-Streifen wie den Govee Neon, für WLED (verteilt auf alle LEDs) und Nanoleaf (eine Farbe pro Panel)
 - **Gruppen, Ruhezeit, Profile:** Effekte nur auf bestimmten Geräten, abends gedimmt ohne Blitze, Einstellungen als Datei teilen
 - **Tray-Symbol und Englisch:** Symbol neben der Uhr (auch im Dienstmodus), Oberfläche auf Deutsch oder Englisch
 - **Statusseite und Diagnose:** auf einen Blick, ob die ganze Kette arbeitet; Debug-Log und Diagnose-Datei für die Fehlersuche
@@ -54,9 +54,9 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 ### Schnellstart
 
 1. Aus den [Releases](https://github.com/kewe87/DartGlow/releases/latest) entweder **`DartGlow-Setup.exe`** ausführen (installiert nach `%LOCALAPPDATA%\Programs\DartGlow`, mit Startmenü-Eintrag und Deinstallation) oder **`DartGlow.exe`** portabel in einen festen Ordner legen, z. B. `C:\Tools\DartGlow\`
-2. In der **Govee Home App** beim Streifen **LAN Control** einschalten
+2. **Govee:** in der Govee Home App beim Streifen **LAN Control** einschalten. **WLED** braucht nichts extra. **Nanoleaf** wird nach der Suche einmal gekoppelt (Ein-Taste 5–7 s halten, dann *Koppeln*)
 3. `DartGlow.exe` starten. Die Oberfläche öffnet sich als eigenes Fenster. Bei der Windows-Firewall **private Netzwerke** erlauben
-4. **Geräte → Im LAN suchen**. Ein einzelner Streifen wird automatisch eingehängt
+4. **Geräte → Im LAN suchen**. Ein einzelner Govee-Streifen wird automatisch eingehängt, WLED und Nanoleaf hängst du per Schalter ein
 5. **Board Manager:** Läuft Autodarts auf demselben PC, passt `127.0.0.1:3180` schon. Sonst die IP des Autodarts-Rechners eintragen und verbinden
 6. **System → Als Windows-Dienst installieren**: Ab jetzt läuft DartGlow mit Windows, du startest nur noch Autodarts
 
@@ -73,7 +73,7 @@ Danach die Oberfläche von einem beliebigen Gerät im Heimnetz öffnen: `http://
 ### So funktioniert's
 
 ```
-Autodarts Board Manager ──(HTTP, :3180)──► DartGlow ──(UDP, LAN API)──► Govee-Streifen
+Autodarts Board Manager ──(HTTP, :3180)──► DartGlow ──(LAN)──► Govee · WLED · Nanoleaf
 ```
 
 DartGlow fragt alle 250 ms den Zustand des Board Managers ab und macht daraus Events: jeder Dart, die Aufnahme nach drei Darts und das Ziehen der Darts. Spiel-Events wie Bust oder Leg gewonnen berechnet Autodarts in der Cloud. Dafür ist als nächster Schritt eine direkte Anbindung an Autodarts geplant.
@@ -114,7 +114,9 @@ Unter *System › Updates* siehst du, ob es eine neue Version gibt. **Jetzt aktu
 - **„Port 4002 belegt“:** Ein anderes Govee-Tool läuft (Govee Desktop, govee2mqtt …)
 - **Keine Verbindung zum Board Manager:** Läuft Autodarts? Öffnet sich `http://127.0.0.1:3180` im Browser? Läuft Autodarts auf einem anderen Rechner (z. B. Raspberry Pi), dessen IP unter *Board Manager* eintragen
 - **Events kommen nicht an:** Unter *System* das *Debug-Log* einschalten, ein paar Darts werfen und die *Diagnose* exportieren
-- **Effekte ruckeln:** Govee-Controller schaffen etwa 10 Befehle pro Sekunde. Dann das *Tempo* senken
+- **Effekte ruckeln:** Govee-Controller schaffen etwa 10 Befehle pro Sekunde. Dann das *Tempo* senken oder den Echtzeit-Modus einschalten
+- **WLED wird nicht gefunden:** Gesucht wird im eigenen Netz (/24). Liegt WLED in einem anderen Netz, die IP manuell eintragen. Unter WLED *Sync Interfaces* muss der Empfang von UDP-Realtime erlaubt sein (Standard)
+- **Nanoleaf koppelt nicht:** Die Ein-Taste am Controller 5–7 Sekunden halten, bis die LEDs blinken, dann innerhalb von 30 Sekunden *Koppeln* klicken
 - **Stroboskop zu langsam oder Segment-Effekte zeigen nur eine Farbe:** Unter *Geräte* den **Echtzeit**-Modus einschalten und mit *Testen* prüfen. Zeigt der Test nichts, das Protokoll von B0 auf B4 stellen. Der Echtzeit-Modus ist der, den auch Govee DreamView nutzt, und klappt nicht bei jedem Modell
 
 ### Feedback
@@ -137,7 +139,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 - **Straight from the Board Manager:** reads throws from the local Autodarts Board Manager (port 3180), no sign-in, no extra software
 - **Events plus custom fields** (single darts, doubles, triples, bull, three-dart scores, takeout, any field like T19; game-state events such as bust or leg won come with the planned Autodarts cloud link), **Govee, WLED and Nanoleaf** support, **15 effects and 25 templates** with a live preview, a **sequence builder** and a **delay** (e.g. to match a voice announcement)
 - **Player colors:** every player has a color; DartGlow counts along (every takeout switches player), correctable on the status page
-- **Segments (experimental):** chase, fill and segment rainbow for RGBIC strips such as the Govee Neon
+- **Segments:** chase, fill and segment rainbow for RGBIC strips such as the Govee Neon, for WLED (spread across all LEDs) and Nanoleaf (one color per panel)
 - **Groups, quiet hours, profiles, tray icon** and an **English UI**
 - **Status page and diagnostics:** see at a glance whether the whole chain works; debug log and diagnostics file for troubleshooting
 - **Only active while you play:** the first event takes over the strip; when Autodarts stops or nothing happens for a while, the **previous state is restored**
@@ -146,9 +148,9 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 ### Quick start
 
 1. From the [releases](https://github.com/kewe87/DartGlow/releases/latest), either run **`DartGlow-Setup.exe`** (installs to `%LOCALAPPDATA%\Programs\DartGlow`) or put the portable **`DartGlow.exe`** into a permanent folder
-2. Enable **LAN Control** for the strip in the **Govee Home app**
+2. **Govee:** enable **LAN Control** in the Govee Home app. **WLED** needs nothing extra. **Nanoleaf:** pair once after the search (hold the power button 5–7 s, then *Pair*)
 3. Start `DartGlow.exe` and allow **private networks** in the Windows firewall prompt
-4. **Devices → Search LAN**; a single strip is attached automatically
+4. **Devices → Search LAN**; a single Govee strip is attached automatically, WLED and Nanoleaf you attach with the switch
 5. **Board Manager:** if Autodarts runs on the same PC, `127.0.0.1:3180` already fits; otherwise enter the IP of the Autodarts machine
 6. **System → Install as Windows service**: from now on you only start Autodarts
 
@@ -162,7 +164,7 @@ curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.s
 
 Then open `http://<pi-ip>:8317` from any device on your network. `sh -s -- --local` keeps the UI local, `sh -s -- --uninstall` removes DartGlow. Running the command again updates; your settings in `/opt/dartglow/DartGlow.json` are kept.
 
-The UI follows the Windows language (German or English). Network use: UI/API on `127.0.0.1:8317`, Govee LAN API on UDP 4001–4003, Autodarts Board Manager via HTTP on port 3180, and GitHub for the update check (can be turned off under *System*). No telemetry, no Autodarts sign-in.
+The UI follows the Windows language (German or English). Network use: UI/API on `127.0.0.1:8317`, Govee LAN API on UDP 4001–4003, WLED (HTTP, UDP 21324), Nanoleaf (HTTP 16021, UDP 60222, SSDP), Autodarts Board Manager via HTTP on port 3180, and GitHub for the update check (can be turned off under *System*). No telemetry, no Autodarts sign-in.
 
 Updates: *System › Updates* downloads `DartGlow.exe` from the latest release, checks it against `SHA256SUMS.txt`, test-runs it and only then replaces the running EXE and restarts, as a service too. Automatic installs never happen during a running session.
 
