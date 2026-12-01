@@ -19,9 +19,12 @@ DEUTSCH
    e) das Umgehen oder Entfernen des Ablaufdatums oder anderer technischer Schutz-
       maßnahmen sowie das Entfernen von Copyright-Hinweisen.
 
-3. Ablaufdatum
-   Jede Version hat ein eingebautes Ablaufdatum. Danach steuert sie keine Lichter mehr.
-   Ein Anspruch auf neue Versionen, Updates oder eine Verlängerung besteht nicht.
+3. Testphase und Lizenzschlüssel
+   Nach der Installation kann DartGlow 14 Tage getestet werden. Danach ist für jedes Gerät ein
+   Lizenzschlüssel nötig, der zu dessen Bestätigungs-ID passt und eine begrenzte Laufzeit hat.
+   Ohne gültigen Schlüssel steuert DartGlow keine Lichter. Ein Anspruch auf Schlüssel, neue
+   Versionen, Updates oder eine Verlängerung besteht nicht. Schlüssel dürfen nicht weitergegeben
+   werden.
 
 4. Gewährleistung und Haftung
    Die Software wird ohne Gewährleistung bereitgestellt, so wie sie ist. kewe87 haftet
@@ -50,9 +53,11 @@ DartGlow is free of charge for personal and other non-commercial use on your own
 devices. Not allowed without a separate written license from kewe87: commercial use,
 selling or renting, redistributing or publishing the software (linking to
 https://github.com/kewe87/DartGlow/releases is fine), decompiling or reverse
-engineering except where the law expressly allows it, and circumventing the expiry
-date or other protection measures. Every version has a built-in expiry date after
-which it no longer controls any lights; there is no entitlement to new versions. The
+engineering except where the law expressly allows it, and circumventing the license
+check or other protection measures. After a 14-day trial each device needs a license
+key that matches its confirmation ID and has a limited term; without a valid key
+DartGlow controls no lights. Keys must not be shared; there is no entitlement to keys
+or new versions. The
 software is provided as is, without warranty; liability is limited as far as the law
 permits. Third-party components: see THIRD_PARTY_NOTICES.md. Govee, Autodarts and
 Winmau are trademarks of their respective owners; DartGlow is not affiliated with them.

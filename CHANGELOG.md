@@ -1,5 +1,21 @@
 # Changelog
 
+Alle nennenswerten Änderungen an DartGlow (bis 2.5.x: GoveeDarts). Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
+
+## [2.11.0] – 2026-12-01
+
+### Neu
+- **X01 lokal mitrechnen** (*Spiel*): DartGlow zählt aus den einzelnen Darts den Rest und erkennt Bust, Double-Out, Checkout-Spannung und Leg/Match – rein lokal aus dem Board Manager, ohne Cloud und ohne Login. Start 301/501/701, Double-Out und First-to-N einstellbar. Bei aktivem X01-Modus sind die Spielstand-Events (Bust, Leg/Match gewonnen, High Finish, Checkout) wieder frei. Auf der Statusseite zeigt ein kleines Scoreboard Rest und Legs je Spieler
+- **Streak-Effekte:** Drei 180er in Folge, High Finish und der Nine-Darter (501 in 9) lösen eine eigene Effekt-Sequenz aus
+- **Ambient-Modus** (*Spiel*): statt statischem Grundlicht läuft im Leerlauf eine ruhige Animation (Regenbogen, Atmen, Kerzen). Endet sofort beim ersten Dart oder in der Ruhezeit
+- **Home-Assistant-Brücke** (*Geräte › Home Assistant*): `light.*`-Entities aus Home Assistant einhängen und wie Govee/WLED/Nanoleaf ansteuern. Nötig sind Adresse und ein langlebiger Zugriffstoken
+- **Entwicklungsversion mit begrenzter Laufzeit:** Während der Entwicklung läuft jede Version bis zu einem festen Datum – diese **bis einschließlich 28.02.2027**. Neue Versionen verlängern die Laufzeit und kommen über das eingebaute Update. Hinweis-Banner und Tageszähler erscheinen erst zwei Wochen vor Ablauf. Die Eingabe eines Lizenzschlüssels ist vorerst eingeklappt (*System › Laufzeit*); Schlüssel und kurze Testphase kommen mit der fertigen Version
+- **Haftungsausschluss beim ersten Start:** DartGlow zeigt einmalig einen Haftungsausschluss (Gewährleistung, Haftung, Lichtempfindlichkeit bei Blitzeffekten, Dienst/Firewall, keine offizielle Software, Lizenz), dem zugestimmt werden muss. Bis dahin steuert DartGlow keine Lichter – auch bestehende Installationen fragen nach dem Update einmal nach
+
+### Behoben
+- **Schnell aufeinanderfolgende Events:** Löst ein Effekt den nächsten ab (z. B. Dart 3, Aufnahme und Checkout fast gleichzeitig), bleibt der Echtzeit-Modus jetzt an, statt dazwischen aus- und wieder eingeschaltet zu werden – dieses Hin und Her hat die Govee-Firmware oft verschluckt, der Streifen hing oder zeigte den falschen Effekt. Events, die innerhalb von ~80 ms kommen, werden zusammengefasst: Es läuft nur der letzte statt jeder kurz an
+- Der Fortschrittsbalken beim Update war unsichtbar
+
 ## [2.9.0] – 2026-11-29
 
 ### Neu
@@ -20,14 +36,47 @@
 
 ## [2.7.0] – 2026-11-29
 
-Erste Version als Freeware.
+### Geändert
+- **Testphase mit Ablaufdatum:** Diese Version arbeitet bis einschließlich 28.02.2027. 14 Tage vorher erscheint ein Hinweis, danach steuert DartGlow keine Lichter mehr. Oberfläche, Einstellungen und das eingebaute Update funktionieren weiter, damit eine neue Version installiert werden kann
+- **Neue Lizenz:** DartGlow ist jetzt Freeware für private und nichtkommerzielle Nutzung (siehe LICENSE)
 
-- **Würfe direkt vom Autodarts Board Manager** (Port 3180), ohne Login und ohne Zusatzsoftware: jeder Dart, Felder, Aufnahme-Summe, Darts ziehen
-- **Govee LAN API:** Geräte-Suche, Status und Steuerung lokal im Netz, ohne Cloud und ohne Konto
-- **Echtzeit-Modus** (wie Govee DreamView) für schnelle Effekte wie Stroboskop und für Segment-Effekte mit einer Farbe pro Zone, Protokoll B0/B4 mit Test-Knopf
-- **15 Effekte, 25 Vorlagen, Baukasten**, Spielerfarben, Gruppen, Ruhezeit, Profile
-- **Statusseite** mit großer Anzeige des letzten Events und Effekts, Debug-Log und Diagnose
-- **Licht zwischen den Effekten:** feste Farbe, aus oder vorheriger Zustand
-- **Setup oder portabel**, optional als Windows-Dienst, Tray-Symbol, Deutsch und Englisch
-- **Eingebautes Update** mit SHA-256-Prüfung, Einstellungen bleiben erhalten (mit Sicherung)
-- **Testphase:** Diese Version arbeitet bis einschließlich 28.02.2027, danach steuert sie keine Lichter mehr, bis eine neue Version installiert ist
+### Behoben und neu (seit 2.6.1)
+- **Segment-Effekte über den Echtzeit-Modus:** Lauflicht, Füllen und Segment-Regenbogen zeigen mit eingeschaltetem Echtzeit-Modus eine eigene Farbe pro Zone
+- **Sicherung der Einstellungen vor jedem Update:** Das Update tauscht nur die EXE. Zusätzlich liegt danach eine Kopie `DartGlow.json.vor-<alte Version>` neben der Konfiguration
+
+## [2.6.1] – 2026-11-29
+
+### Behoben
+- **Echtzeit-Modus kam nicht an:** Die Govee-Firmware verwirft Befehle, die zu dicht aufeinander folgen. Ein- und Ausschalten des Echtzeit-Modus laufen jetzt mit Pausen, der Ausschaltbefehl geht doppelt raus (sonst blieb der Streifen im Echtzeit-Modus hängen und reagierte auf nichts mehr), der Modus wird alle zwei Sekunden erneuert und es gehen höchstens ~20 Bilder pro Sekunde raus. Die Farbe wird auf die eingestellte Segmentanzahl verteilt (sonst 10 Zonen wie bei Govee DreamView)
+
+### Neu
+- **Echtzeit-Protokoll pro Gerät:** B0 (DreamView) oder B4 (DreamView 2, neuere Modelle), dazu ein **Testen**-Knopf unter *Geräte*: Rot, Grün, Blau, dann ein kurzes Stroboskop, jeder Schritt im Log
+
+## [2.6.0] – 2026-11-29
+
+### Geändert
+- **Neuer Name: DartGlow** (vorher GoveeDarts). Repository, Programm, Setup, Dienst und Dateien heißen jetzt DartGlow. Bestehende Installationen werden übernommen: Das eingebaute Update funktioniert wie gewohnt, `GoveeDarts.json` wird beim Start zu `DartGlow.json`, Autostart und Dienst laufen weiter (ein vorhandener Dienst behält intern seinen Namen und wird erst beim nächsten Einrichten ersetzt). Das Setup aktualisiert eine vorhandene Installation im bisherigen Ordner und räumt alte Verknüpfungen auf
+- **„Licht zwischen den Effekten“ ist jetzt eine globale Einstellung unter *System*** statt im Editor der einzelnen Events
+
+## [2.5.2] – 2026-11-29
+
+### Neu
+- **Statusseite zeigt groß, was gerade passiert ist:** erkanntes Event (z. B. „Triple 20 (60)“), der gespielte Effekt mit seiner Farbe, die laufende Aufnahme und wie lange es her ist – gut lesbar auch von Weitem, auf Deutsch oder Englisch
+- **Grundlicht „Vorheriger Zustand“:** Nach jedem Effekt kehrt der Streifen wahlweise zu einer festen Farbe zurück, geht aus oder nimmt den Zustand von vor der Session wieder an (*Events & Effekte › Grundlicht zwischen den Events*)
+
+## [2.5.1] – 2026-11-29
+
+Erste öffentliche Version (folgt auf die Testversionen bis 2.5.0).
+
+### Funktionen
+- **Würfe direkt vom Autodarts Board Manager:** GoveeDarts liest den lokalen Board Manager (Port 3180) ohne Login und ohne Zusatzsoftware und erkennt jeden Dart (Feld, Double, Triple, Bull, Daneben, eigene Felder wie T19), die Summe der Aufnahme (180, 140+, 100+ …) und das Ziehen der Darts. Gelesen werden das Format von Board Manager 1.x/2.0 und das flache Format von 2.1 (`segmentName`, `segmentNumber`, `bed`). Das Debug-Log zeigt den kompletten Rohzustand und was GoveeDarts daraus liest. Spielstand-Events (Bust, Checkout, Leg/Match gewonnen, Spielerwechsel) sind angelegt und kommen mit der geplanten Anbindung an die Autodarts-Cloud
+- **Govee LAN API:** Geräte-Suche über alle Netzwerkkarten, Status, Steuerung per UDP, ohne Cloud und ohne Konto
+- **15 Effekte, 25 Vorlagen, Baukasten:** mehrere Effekte nacheinander, Verzögerung, Live-Vorschau, eigene Vorlagen
+- **Echtzeit-Modus (experimentell):** schnelle Effekte wie Stroboskop über den LAN-Echtzeit-Modus, Farben wechseln ohne Überblenden
+- **Segmente (experimentell):** Lauflicht, Füllen und Segment-Regenbogen für RGBIC-Streifen wie den Govee Neon
+- **Spielerfarben, Gruppen, Ruhezeit, Profile** (Export/Import)
+- **Session-Logik:** Das erste Event übernimmt den Streifen, am Ende wird der vorherige Zustand wiederhergestellt
+- **Statusseite:** Gesamturteil und die ganze Kette mit Ampeln (Board Manager, Events, Govee-Geräte, Session), dazu die laufende und die letzte Aufnahme
+- **Debug-Log und Diagnose-Datei** für die Fehlersuche
+- **Setup und portabel**, optional als **Windows-Dienst** mit Autostart, **Tray-Symbol**, Oberfläche auf **Deutsch und Englisch**
+- **Eingebauter Updater:** prüft die GitHub-Releases, verifiziert per SHA-256 und tauscht die EXE nach einem Probelauf aus
