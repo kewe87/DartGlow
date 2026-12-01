@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kewe87/DartGlow/releases/latest"><img src="https://img.shields.io/github/v/release/kewe87/DartGlow?label=release" alt="Release"></a>
+  <a href="https://github.com/kewe87/DartGlow/releases/tag/v0.1.0"><img src="https://img.shields.io/github/v/release/kewe87/DartGlow?label=version&sort=date" alt="Version"></a>
   <img src="https://img.shields.io/badge/license-free%20for%20personal%20use-blue" alt="Free for personal use">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11"> <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM-FCC624" alt="Linux x64 | ARM">
 </p>
@@ -56,7 +56,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 
 ### Quick start
 
-1. From the [releases](https://github.com/kewe87/DartGlow/releases/latest), either run **`DartGlow-Setup.exe`** (installs to `%LOCALAPPDATA%\Programs\DartGlow` with a start menu entry and uninstaller) or put the portable **`DartGlow.exe`** into a permanent folder, e.g. `C:\Tools\DartGlow\`
+1. From the [releases](https://github.com/kewe87/DartGlow/releases/tag/v0.1.0), either run **`DartGlow-Setup.exe`** (installs to `%LOCALAPPDATA%\Programs\DartGlow` with a start menu entry and uninstaller) or put the portable **`DartGlow.exe`** into a permanent folder, e.g. `C:\Tools\DartGlow\`
 2. **Govee:** enable **LAN Control** in the Govee Home app. **WLED** needs nothing extra. **Nanoleaf:** pair once after the search (hold the power button 5–7 s, then *Pair*)
 3. Start `DartGlow.exe`. The UI opens in its own window. Allow **private networks** in the Windows firewall prompt
 4. **Devices → Search LAN**. A single Govee strip is attached automatically; attach WLED and Nanoleaf with the switch
@@ -68,7 +68,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 DartGlow also runs on Linux, ideally right on the Raspberry Pi that runs Autodarts. There are builds for **x64** (`DartGlow-linux-amd64`), **ARM 64-bit** (`DartGlow-linux-arm64`, Raspberry Pi 3/4/5 with a 64-bit OS) and **ARM 32-bit** (`DartGlow-linux-arm`, older Pis and 32-bit systems). The installer detects the system, sets up the `dartglow` systemd service and makes the UI reachable on your home network:
 
 ```bash
-curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
+curl -fsSL https://github.com/kewe87/DartGlow/releases/download/v0.1.0/install.sh | sudo sh
 ```
 
 Then open `http://<pi-ip>:8317` from any device on your network. `sh -s -- --local` keeps the UI on the device itself, `sh -s -- --uninstall` removes DartGlow. Running the command again updates; your settings in `/opt/dartglow/DartGlow.json` are kept. Updates also work via *System › Updates*.
@@ -103,7 +103,7 @@ After each effect the strip returns to the **base light** (a color, off or the p
 | HTTP(S) to your Home Assistant (e.g. port 8123) | Home Assistant | light control (only if set up) |
 | HTTPS `api.github.com`, `github.com` | GitHub | update check (can be turned off under *System*) |
 
-The update check only asks GitHub for the latest release and sends no data of yours. No telemetry, no Autodarts sign-in. The runtime is checked offline; DartGlow does not phone home for it. The Home Assistant token is stored only in the local configuration.
+The update check only asks GitHub for the newest release and sends no data of yours. No telemetry, no Autodarts sign-in. The runtime is checked offline; DartGlow does not phone home for it. The Home Assistant token is stored only in the local configuration.
 
 ### Command line
 
@@ -118,7 +118,7 @@ Configuration and log are stored next to the EXE (`DartGlow.json`, `DartGlow.log
 
 ### Updates
 
-*System › Updates* shows whether a new version is available. **Update now** downloads the file for your system from the latest release, checks it against `SHA256SUMS.txt`, test-runs it and only then replaces the running program and restarts, as a service too. With *Install updates automatically* this happens without a click, but never during a running session. Your settings are kept, and a backup copy is stored before each update.
+*System › Updates* shows whether a new version is available. **Update now** downloads the file for your system from the newest release, checks it against `SHA256SUMS.txt`, test-runs it and only then replaces the running program and restarts, as a service too. With *Install updates automatically* this happens without a click, but never during a running session. Your settings are kept, and a backup copy is stored before each update.
 
 ### Troubleshooting
 
@@ -176,7 +176,7 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 
 ### Schnellstart
 
-1. Aus den [Releases](https://github.com/kewe87/DartGlow/releases/latest) entweder **`DartGlow-Setup.exe`** ausführen (installiert nach `%LOCALAPPDATA%\Programs\DartGlow`, mit Startmenü-Eintrag und Deinstallation) oder **`DartGlow.exe`** portabel in einen festen Ordner legen, z. B. `C:\Tools\DartGlow\`
+1. Aus den [Releases](https://github.com/kewe87/DartGlow/releases/tag/v0.1.0) entweder **`DartGlow-Setup.exe`** ausführen (installiert nach `%LOCALAPPDATA%\Programs\DartGlow`, mit Startmenü-Eintrag und Deinstallation) oder **`DartGlow.exe`** portabel in einen festen Ordner legen, z. B. `C:\Tools\DartGlow\`
 2. **Govee:** in der Govee Home App beim Streifen **LAN Control** einschalten. **WLED** braucht nichts extra. **Nanoleaf** wird nach der Suche einmal gekoppelt (Ein-Taste 5–7 s halten, dann *Koppeln*)
 3. `DartGlow.exe` starten. Die Oberfläche öffnet sich als eigenes Fenster. Bei der Windows-Firewall **private Netzwerke** erlauben
 4. **Geräte → Im LAN suchen**. Ein einzelner Govee-Streifen wird automatisch eingehängt, WLED und Nanoleaf hängst du per Schalter ein
@@ -188,7 +188,7 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 DartGlow läuft auch unter Linux, ideal direkt auf dem Raspberry Pi, auf dem Autodarts läuft. Es gibt Builds für **x64** (`DartGlow-linux-amd64`), **ARM 64 Bit** (`DartGlow-linux-arm64`, Raspberry Pi 3/4/5 mit 64-Bit-System) und **ARM 32 Bit** (`DartGlow-linux-arm`, ältere Pis und 32-Bit-Systeme). Der Installer erkennt das System selbst, richtet den Dienst `dartglow` (systemd) ein und macht die Oberfläche im Heimnetz erreichbar:
 
 ```bash
-curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
+curl -fsSL https://github.com/kewe87/DartGlow/releases/download/v0.1.0/install.sh | sudo sh
 ```
 
 Danach die Oberfläche von einem beliebigen Gerät im Heimnetz öffnen: `http://<IP-des-Pi>:8317`. Mit `sh -s -- --local` bleibt sie nur auf dem Gerät selbst erreichbar, `sh -s -- --uninstall` entfernt DartGlow wieder. Den Befehl erneut auszuführen aktualisiert, die Einstellungen in `/opt/dartglow/DartGlow.json` bleiben erhalten. Updates gehen auch über *System › Updates*.

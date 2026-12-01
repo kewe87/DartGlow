@@ -2,6 +2,20 @@
 
 Alle nennenswerten Änderungen an DartGlow (bis 2.5.x: GoveeDarts). Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.1.0] – 2026-12-01
+
+### Geändert
+- **Neue Versionszählung für die Entwicklungsphase:** DartGlow zählt ab jetzt mit 0.x. Die 1.0 wird die fertig entwickelte Version, die dann mit Lizenzschlüssel und kurzer Testphase aktiviert wird. Inhaltlich entspricht 0.1.0 der 2.11.0
+- **Umstieg ohne Zutun:** Bereits installierte Versionen wechseln über das eingebaute Update automatisch auf 0.x (über die Umstiegsversion 2.11.1), die Einstellungen bleiben erhalten. Wer DartGlow bis dahin nicht startet, installiert 0.x einmal von Hand
+- **Updater:** liest die Liste der Releases statt nur „Latest“ und kennt die alte und die neue Zählung, eine 0.x fällt nie auf eine 2.x zurück. `install.sh` installiert immer genau die Version seiner Release
+
+*Versionen bis 2.11.1 stammen aus der alten Zählung.*
+
+## [2.11.1] – 2026-12-01
+
+### Geändert
+- **Umstieg auf die neue Versionszählung:** In der Entwicklungsphase zählt DartGlow ab jetzt mit 0.x, die 1.0 wird die fertige Version. Diese Version enthält nur den dafür angepassten Updater und installiert danach automatisch die aktuelle 0.x – deine Einstellungen bleiben erhalten. Sonst identisch mit 2.11.0
+
 ## [2.11.0] – 2026-12-01
 
 ### Neu
