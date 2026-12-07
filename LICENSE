@@ -1,0 +1,63 @@
+DartGlow – Lizenzbedingungen / License terms
+Copyright (C) 2026 kewe87. Alle Rechte vorbehalten. / All rights reserved.
+
+DEUTSCH
+
+1. Nutzung
+   DartGlow wird kostenlos bereitgestellt. Du darfst es für private und andere
+   nichtkommerzielle Zwecke auf deinen eigenen Geräten installieren und nutzen.
+
+2. Nicht erlaubt
+   a) kommerzielle Nutzung ohne gesonderte schriftliche Lizenz von kewe87, z. B. in
+      Firmen, Gastronomie, Darts-Bars oder bei kostenpflichtigen Veranstaltungen,
+   b) Verkauf, Vermietung oder sonstige entgeltliche Überlassung,
+   c) Weitergabe oder Veröffentlichung der Software, auch in veränderter Form. Erlaubt
+      ist der Hinweis auf die offizielle Download-Seite
+      https://github.com/kewe87/DartGlow/releases,
+   d) Dekompilieren, Disassemblieren oder sonstiges Zurückentwickeln, soweit das
+      Gesetz es nicht ausdrücklich erlaubt (insbesondere § 69e UrhG),
+   e) das Umgehen oder Entfernen des Ablaufdatums oder anderer technischer Schutz-
+      maßnahmen sowie das Entfernen von Copyright-Hinweisen.
+
+3. Testphase und Lizenzschlüssel
+   Nach der Installation kann DartGlow 14 Tage getestet werden. Danach ist für jedes Gerät ein
+   Lizenzschlüssel nötig, der zu dessen Bestätigungs-ID passt und eine begrenzte Laufzeit hat.
+   Ohne gültigen Schlüssel steuert DartGlow keine Lichter. Ein Anspruch auf Schlüssel, neue
+   Versionen, Updates oder eine Verlängerung besteht nicht. Schlüssel dürfen nicht weitergegeben
+   werden.
+
+4. Gewährleistung und Haftung
+   Die Software wird ohne Gewährleistung bereitgestellt, so wie sie ist. kewe87 haftet
+   nur bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder
+   Gesundheit sowie nach dem Produkthaftungsgesetz. Stroboskop- und Blinkeffekte können
+   bei fotosensiblen Menschen Anfälle auslösen.
+
+5. Name und Logo
+   „DartGlow“ und das Logo stehen für das Projekt von kewe87 und dürfen nicht für
+   andere Software verwendet werden.
+
+6. Komponenten Dritter
+   DartGlow enthält Komponenten Dritter unter deren eigenen Lizenzen, siehe
+   THIRD_PARTY_NOTICES.md.
+
+7. Marken
+   Govee, Nanoleaf, Autodarts und Winmau sind Marken ihrer jeweiligen Inhaber. DartGlow ist kein
+   offizielles Produkt dieser Unternehmen und steht in keiner Verbindung zu ihnen.
+
+Es gilt deutsches Recht.
+
+
+ENGLISH (summary; the German text prevails)
+
+DartGlow is free of charge for personal and other non-commercial use on your own
+devices. Not allowed without a separate written license from kewe87: commercial use,
+selling or renting, redistributing or publishing the software (linking to
+https://github.com/kewe87/DartGlow/releases is fine), decompiling or reverse
+engineering except where the law expressly allows it, and circumventing the license
+check or other protection measures. After a 14-day trial each device needs a license
+key that matches its confirmation ID and has a limited term; without a valid key
+DartGlow controls no lights. Keys must not be shared; there is no entitlement to keys
+or new versions. The
+software is provided as is, without warranty; liability is limited as far as the law
+permits. Third-party components: see THIRD_PARTY_NOTICES.md. Govee, Autodarts and
+Winmau are trademarks of their respective owners; DartGlow is not affiliated with them.
