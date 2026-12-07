@@ -2,6 +2,15 @@
 
 Alle nennenswerten Änderungen an DartGlow (bis 2.5.x: GoveeDarts). Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), Versionen nach [SemVer](https://semver.org/lang/de/).
 
+## [0.2.0] – 2026-12-07
+
+### Neu
+- **Fehlerbericht in drei Klicks** (*System › Fehlerbericht*): Aufzeichnung starten, Problem nachstellen, Bericht erstellen. Vorschau vor dem Teilen, dann speichern, kopieren oder direkt ein vorausgefülltes Issue auf GitHub öffnen
+- **Anonymisierte Berichte:** Zugangsdaten (Home-Assistant-Token, Nanoleaf-Tokens, Lizenzschlüssel, Bestätigungs-ID) werden geschwärzt, der Benutzername verschwindet aus Pfaden, Geräte-IDs, MAC- und Seriennummern sowie IP-Adressen werden durch einheitliche Platzhalter ersetzt (Heimnetz-IPs bleiben als `[netz-1].23` nachvollziehbar)
+
+### Geändert
+- *Debug-Log* und *Diagnose speichern* sind im Fehlerbericht aufgegangen: Die Aufzeichnung schaltet das Debug-Log ein und nach dem Bericht wieder aus. Auch eine gespeicherte Diagnose ist jetzt anonymisiert
+
 ## [0.1.0] – 2026-12-01
 
 ### Geändert

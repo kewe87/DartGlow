@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kewe87/DartGlow/releases/tag/v0.1.0"><img src="https://img.shields.io/github/v/release/kewe87/DartGlow?label=version&sort=date" alt="Version"></a>
+  <a href="https://github.com/kewe87/DartGlow/releases/latest"><img src="https://img.shields.io/github/v/release/kewe87/DartGlow?label=version" alt="Version"></a>
   <img src="https://img.shields.io/badge/license-free%20for%20personal%20use-blue" alt="Free for personal use">
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4" alt="Windows 10 | 11"> <img src="https://img.shields.io/badge/Linux-x64%20%7C%20ARM-FCC624" alt="Linux x64 | ARM">
 </p>
@@ -63,11 +63,11 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 | **Nanoleaf** (Light Panels, Canvas, Shapes, Elements, Lines) | 🧪 experimental | OpenAPI with External Control, one color per panel |
 | **Home Assistant** lights (`light.*`) | 🧪 experimental | REST API with a long-lived access token |
 
-*Experimental* means: built according to the official interface documentation and covered by automated tests, but not yet tested on real hardware. If you use one of them, a short note in the [issues](https://github.com/kewe87/DartGlow/issues) whether it works helps a lot.
+*Experimental* means: built according to the official interface documentation and covered by automated tests, but not yet tested on real hardware. If you use one of them, a short note in the [issues](https://github.com/kewe87/DartGlow/issues) whether it works helps a lot – see [Help develop DartGlow](#help-develop-dartglow).
 
 ### Quick start
 
-1. From the [releases](https://github.com/kewe87/DartGlow/releases/tag/v0.1.0), either run **`DartGlow-Setup.exe`** (installs to `%LOCALAPPDATA%\Programs\DartGlow` with a start menu entry and uninstaller) or put the portable **`DartGlow.exe`** into a permanent folder, e.g. `C:\Tools\DartGlow\`
+1. From the [releases](https://github.com/kewe87/DartGlow/releases/latest), either run **`DartGlow-Setup.exe`** (installs to `%LOCALAPPDATA%\Programs\DartGlow` with a start menu entry and uninstaller) or put the portable **`DartGlow.exe`** into a permanent folder, e.g. `C:\Tools\DartGlow\`
 2. **Govee:** enable **LAN Control** in the Govee Home app. **WLED** needs nothing extra. **Nanoleaf:** pair once after the search (hold the power button 5–7 s, then *Pair*)
 3. Start `DartGlow.exe`. The UI opens in its own window. Allow **private networks** in the Windows firewall prompt
 4. **Devices → Search LAN**. A single Govee strip is attached automatically; attach WLED and Nanoleaf with the switch
@@ -79,7 +79,7 @@ A 180 brings the rainbow, a bust flashes red, the bullseye switches on the polic
 DartGlow also runs on Linux, ideally right on the Raspberry Pi that runs Autodarts. There are builds for **x64** (`DartGlow-linux-amd64`), **ARM 64-bit** (`DartGlow-linux-arm64`, Raspberry Pi 3/4/5 with a 64-bit OS) and **ARM 32-bit** (`DartGlow-linux-arm`, older Pis and 32-bit systems). The installer detects the system, sets up the `dartglow` systemd service and makes the UI reachable on your home network:
 
 ```bash
-curl -fsSL https://github.com/kewe87/DartGlow/releases/download/v0.1.0/install.sh | sudo sh
+curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
 ```
 
 Then open `http://<pi-ip>:8317` from any device on your network. `sh -s -- --local` keeps the UI on the device itself, `sh -s -- --uninstall` removes DartGlow. Running the command again updates; your settings in `/opt/dartglow/DartGlow.json` are kept. Updates also work via *System › Updates*.
@@ -136,11 +136,23 @@ Configuration and log are stored next to the EXE (`DartGlow.json`, `DartGlow.log
 - **No devices found:** LAN Control enabled? Firewall allowed? Same network, no guest Wi-Fi? Enter the IP manually if needed
 - **"Port 4002 in use":** another Govee tool is running (Govee Desktop, govee2mqtt …)
 - **No connection to the Board Manager:** is Autodarts running? Does `http://127.0.0.1:3180` open in the browser? If Autodarts runs on another machine (e.g. a Raspberry Pi), enter its IP under *Board Manager*
-- **Events don't arrive:** turn on the *Debug log* under *System*, throw a few darts and export the *Diagnostics*
+- **Events don't arrive:** create a bug report under *System › Bug report* (start recording, throw a few darts, create report) and share it in an [issue](https://github.com/kewe87/DartGlow/issues)
 - **Effects stutter:** Govee controllers handle about 10 commands per second. Lower the *speed* or enable real-time mode
 - **WLED not found:** the search covers your own /24 network. If WLED is in another network, enter the IP manually. UDP realtime must be allowed under WLED *Sync Interfaces* (default)
 - **Nanoleaf won't pair:** hold the power button on the controller for 5–7 seconds until the LEDs flash, then click *Pair* within 30 seconds
 - **Strobe too slow or segment effects show only one color:** enable **Real-time** under *Devices* and check with *Test*. If the test shows nothing, switch the protocol from B0 to B4. Real-time mode is what Govee DreamView uses; not every model supports it
+
+### Help develop DartGlow
+
+DartGlow gets better with every real setup – especially with the experimental devices (WLED, Nanoleaf, Home Assistant). Test it and share your experience and bug reports in the [issues](https://github.com/kewe87/DartGlow/issues). **If your feedback helps move DartGlow forward, you get a free lifetime license for the finished version as a thank-you.**
+
+Creating a bug report takes three clicks:
+
+1. *System › Bug report › Start recording* – DartGlow now writes all details to the log
+2. Reproduce the problem, e.g. throw a few darts or test a device
+3. *Create report* – check the preview, then *Open issue on GitHub* and drag the saved file into the issue
+
+Personal data is removed automatically: credentials (Home Assistant token, Nanoleaf tokens, license key) are blanked, your user name disappears from paths, and device IDs, MAC and serial numbers as well as IP addresses are replaced by placeholders. The same device keeps the same placeholder throughout the report, so the flow stays traceable.
 
 ### Feedback
 
@@ -194,11 +206,11 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 | **Nanoleaf** (Light Panels, Canvas, Shapes, Elements, Lines) | 🧪 experimentell | OpenAPI mit External Control, eine Farbe pro Panel |
 | **Home Assistant**-Lichter (`light.*`) | 🧪 experimentell | REST-API mit langlebigem Zugriffstoken |
 
-*Experimentell* heißt: nach der offiziellen Schnittstellen-Doku gebaut und mit automatischen Tests abgesichert, aber noch nicht an echter Hardware ausprobiert. Wenn du eins davon nutzt, hilft eine kurze Rückmeldung in den [Issues](https://github.com/kewe87/DartGlow/issues), ob es klappt.
+*Experimentell* heißt: nach der offiziellen Schnittstellen-Doku gebaut und mit automatischen Tests abgesichert, aber noch nicht an echter Hardware ausprobiert. Wenn du eins davon nutzt, hilft eine kurze Rückmeldung in den [Issues](https://github.com/kewe87/DartGlow/issues), ob es klappt – siehe [DartGlow mitentwickeln](#dartglow-mitentwickeln).
 
 ### Schnellstart
 
-1. Aus den [Releases](https://github.com/kewe87/DartGlow/releases/tag/v0.1.0) entweder **`DartGlow-Setup.exe`** ausführen (installiert nach `%LOCALAPPDATA%\Programs\DartGlow`, mit Startmenü-Eintrag und Deinstallation) oder **`DartGlow.exe`** portabel in einen festen Ordner legen, z. B. `C:\Tools\DartGlow\`
+1. Aus den [Releases](https://github.com/kewe87/DartGlow/releases/latest) entweder **`DartGlow-Setup.exe`** ausführen (installiert nach `%LOCALAPPDATA%\Programs\DartGlow`, mit Startmenü-Eintrag und Deinstallation) oder **`DartGlow.exe`** portabel in einen festen Ordner legen, z. B. `C:\Tools\DartGlow\`
 2. **Govee:** in der Govee Home App beim Streifen **LAN Control** einschalten. **WLED** braucht nichts extra. **Nanoleaf** wird nach der Suche einmal gekoppelt (Ein-Taste 5–7 s halten, dann *Koppeln*)
 3. `DartGlow.exe` starten. Die Oberfläche öffnet sich als eigenes Fenster. Bei der Windows-Firewall **private Netzwerke** erlauben
 4. **Geräte → Im LAN suchen**. Ein einzelner Govee-Streifen wird automatisch eingehängt, WLED und Nanoleaf hängst du per Schalter ein
@@ -210,7 +222,7 @@ Eine 180 bringt den Regenbogen, ein Bust lässt es rot blinken, das Bullseye sch
 DartGlow läuft auch unter Linux, ideal direkt auf dem Raspberry Pi, auf dem Autodarts läuft. Es gibt Builds für **x64** (`DartGlow-linux-amd64`), **ARM 64 Bit** (`DartGlow-linux-arm64`, Raspberry Pi 3/4/5 mit 64-Bit-System) und **ARM 32 Bit** (`DartGlow-linux-arm`, ältere Pis und 32-Bit-Systeme). Der Installer erkennt das System selbst, richtet den Dienst `dartglow` (systemd) ein und macht die Oberfläche im Heimnetz erreichbar:
 
 ```bash
-curl -fsSL https://github.com/kewe87/DartGlow/releases/download/v0.1.0/install.sh | sudo sh
+curl -fsSL https://github.com/kewe87/DartGlow/releases/latest/download/install.sh | sudo sh
 ```
 
 Danach die Oberfläche von einem beliebigen Gerät im Heimnetz öffnen: `http://<IP-des-Pi>:8317`. Mit `sh -s -- --local` bleibt sie nur auf dem Gerät selbst erreichbar, `sh -s -- --uninstall` entfernt DartGlow wieder. Den Befehl erneut auszuführen aktualisiert, die Einstellungen in `/opt/dartglow/DartGlow.json` bleiben erhalten. Updates gehen auch über *System › Updates*.
@@ -267,11 +279,23 @@ Unter *System › Updates* siehst du, ob es eine neue Version gibt. **Jetzt aktu
 - **Keine Geräte gefunden:** LAN Control aktiv? Firewall erlaubt? Gleiches Netz, kein Gast-WLAN? Notfalls die IP manuell eintragen
 - **„Port 4002 belegt“:** Ein anderes Govee-Tool läuft (Govee Desktop, govee2mqtt …)
 - **Keine Verbindung zum Board Manager:** Läuft Autodarts? Öffnet sich `http://127.0.0.1:3180` im Browser? Läuft Autodarts auf einem anderen Rechner (z. B. Raspberry Pi), dessen IP unter *Board Manager* eintragen
-- **Events kommen nicht an:** Unter *System* das *Debug-Log* einschalten, ein paar Darts werfen und die *Diagnose* exportieren
+- **Events kommen nicht an:** Unter *System › Fehlerbericht* einen Bericht erstellen (Aufzeichnung starten, ein paar Darts werfen, Bericht erstellen) und in einem [Issue](https://github.com/kewe87/DartGlow/issues) teilen
 - **Effekte ruckeln:** Govee-Controller schaffen etwa 10 Befehle pro Sekunde. Dann das *Tempo* senken oder den Echtzeit-Modus einschalten
 - **WLED wird nicht gefunden:** Gesucht wird im eigenen Netz (/24). Liegt WLED in einem anderen Netz, die IP manuell eintragen. Unter WLED *Sync Interfaces* muss der Empfang von UDP-Realtime erlaubt sein (Standard)
 - **Nanoleaf koppelt nicht:** Die Ein-Taste am Controller 5–7 Sekunden halten, bis die LEDs blinken, dann innerhalb von 30 Sekunden *Koppeln* klicken
 - **Stroboskop zu langsam oder Segment-Effekte zeigen nur eine Farbe:** Unter *Geräte* den **Echtzeit**-Modus einschalten und mit *Testen* prüfen. Zeigt der Test nichts, das Protokoll von B0 auf B4 stellen. Der Echtzeit-Modus ist der, den auch Govee DreamView nutzt, und klappt nicht bei jedem Modell
+
+### DartGlow mitentwickeln
+
+DartGlow wird mit jedem echten Aufbau besser – gerade bei den experimentellen Geräten (WLED, Nanoleaf, Home Assistant). Teste mit und teile deine Erfahrungen und Fehlerberichte in den [Issues](https://github.com/kewe87/DartGlow/issues). **Trägt deine Rückmeldung zur Weiterentwicklung bei, bekommst du als Dankeschön eine kostenlose Lifetime-Lizenz für die fertige Version.**
+
+Ein Fehlerbericht braucht drei Klicks:
+
+1. *System › Fehlerbericht › Aufzeichnung starten* – DartGlow schreibt jetzt alle Details ins Log
+2. Das Problem nachstellen, z. B. ein paar Darts werfen oder ein Gerät testen
+3. *Bericht erstellen* – Vorschau prüfen, dann *Issue auf GitHub öffnen* und die gespeicherte Datei ins Issue ziehen
+
+Persönliche Daten werden dabei automatisch entfernt: Zugangsdaten (Home-Assistant-Token, Nanoleaf-Tokens, Lizenzschlüssel) werden geschwärzt, dein Benutzername verschwindet aus den Pfaden, und Geräte-IDs, MAC- und Seriennummern sowie IP-Adressen werden durch Platzhalter ersetzt. Dasselbe Gerät behält im ganzen Bericht denselben Platzhalter, so bleibt der Ablauf nachvollziehbar.
 
 ### Feedback
 
@@ -301,6 +325,6 @@ Copyright © 2026 **kewe87**. Alle Rechte vorbehalten. DartGlow ist **kostenlos 
 
 ## Disclaimer / Haftungsausschluss
 
-**English:** On first start DartGlow shows this disclaimer and only controls lights once you have accepted it. DartGlow is provided without any warranty (see [LICENSE](LICENSE)). Devices are controlled through their local network interfaces; throws come from the local Autodarts Board Manager. Use at your own risk. To the extent permitted by law, no liability is accepted for damage or data loss. Liability for intent, gross negligence and injury to life, body or health remains unaffected. Strobe and flashing effects can trigger seizures in photosensitive people; please use calm effects in that case. If you ask it to, DartGlow installs a Windows service with system rights and a firewall rule; both can be removed under *System*. DartGlow is not an official product of, and not affiliated with, Govee, Nanoleaf, Autodarts or Winmau. Trademarks belong to their respective owners.
+**English:** On first start DartGlow shows this disclaimer and only controls lights once you have accepted it. DartGlow is provided without any warranty (see [LICENSE](LICENSE)). Devices are controlled through their local network interfaces; throws come from the local Autodarts Board Manager. Use at your own risk. To the extent permitted by law, no liability is accepted for damage or data loss. Liability for intent, gross negligence and injury to life, body or health remains unaffected. Strobe and flashing effects can trigger seizures in photosensitive people; please use calm effects in that case. If you ask it to, DartGlow installs a Windows service with system rights and a firewall rule; both can be removed under *System*. DartGlow is not an official product of, and not affiliated with, Govee, WLED, Nanoleaf, Home Assistant, Autodarts or Winmau. Trademarks belong to their respective owners.
 
 **Deutsch:** Beim ersten Start zeigt DartGlow diesen Haftungsausschluss und steuert erst Lichter, wenn du zugestimmt hast. DartGlow wird ohne jegliche Gewährleistung bereitgestellt (siehe [LICENSE](LICENSE)). Die Geräte werden über ihre lokalen Netzwerk-Schnittstellen gesteuert, die Würfe kommen vom lokalen Autodarts Board Manager. Die Nutzung erfolgt auf eigenes Risiko. Soweit gesetzlich zulässig, wird keine Haftung für Schäden oder Datenverlust übernommen. Die Haftung für Vorsatz, grobe Fahrlässigkeit sowie für die Verletzung von Leben, Körper oder Gesundheit bleibt unberührt. Stroboskop- und Blinkeffekte können bei fotosensiblen Menschen Anfälle auslösen. Bitte dann auf ruhige Effekte ausweichen. Auf Wunsch installiert DartGlow einen Windows-Dienst mit Systemrechten und eine Firewall-Regel. Beides lässt sich unter *System* wieder entfernen. DartGlow ist kein offizielles Produkt von Govee, WLED, Nanoleaf, Home Assistant, Autodarts oder Winmau und steht in keiner Verbindung zu ihnen. Marken und Produktnamen gehören ihren jeweiligen Inhabern.
